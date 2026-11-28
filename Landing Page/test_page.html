@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternMatch AI - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .result {
+            background: #f8fafc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .success { border-left-color: #10b981; }
+        .error { border-left-color: #ef4444; }
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 InternMatch AI - Backend Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Health Check</h2>
+        <button onclick="testHealth()">Test Health Endpoint</button>
+        <div id="healthResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Load Spreadsheet Data</h2>
+        <button onclick="testSpreadsheet()">Load 489 Internships</button>
+        <div id="spreadsheetResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Match Internships</h2>
+        <button onclick="testMatch()">Test Matching Algorithm</button>
+        <div id="matchResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. AI Suggestions (Optional)</h2>
+        <button onclick="testAI()">Test Gemini AI</button>
+        <div id="aiResult"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+
+        async function testHealth() {
+            const resultDiv = document.getElementById('healthResult');
+            resultDiv.innerHTML = '<p>Testing...</p>';
+            
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>✅ Success!</h3>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ Error</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function testSpreadsheet() {
+            const resultDiv = document.getElementById('spreadsheetResult');
+            resultDiv.innerHTML = '<p>Loading...</p>';
+            
+            try {
+                const response = await fetch(`${API_URL}/api/internships/spreadsheet`);
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>✅ Success!</h3>
+                        <p>Loaded ${data.count} internships</p>
+                        <p>Source: ${data.source}</p>
+                        <details>
+                            <summary>View Sample (First 3)</summary>
+                            <pre>${JSON.stringify(data.internships.slice(0, 3), null, 2)}</pre>
+                        </details>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ Error</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function testMatch() {
+            const resultDiv = document.getElementById('matchResult');
+            resultDiv.innerHTML = '<p>Matching...</p>';
+            
+            try {
+                const preferences = {
+                    tech_stack: ['Python', 'JavaScript'],
+                    domains: ['Web Development'],
+                    experience: 'Beginner',
+                    remote_only: true,
+                    paid_only: false,
+                    gsoc_only: false,
+                    keywords: []
+                };
+                
+                const response = await fetch(`${API_URL}/api/match`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(preferences)
+                });
+                
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>✅ Success!</h3>
+                        <p>Found ${data.total_matches} matches</p>
+                        <details>
+                            <summary>View Top 3 Matches</summary>
+                            <pre>${JSON.stringify(data.matches.slice(0, 3), null, 2)}</pre>
+                        </details>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ Error</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function testAI() {
+            const resultDiv = document.getElementById('aiResult');
+            resultDiv.innerHTML = '<p>Generating AI suggestions...</p>';
+            
+            try {
+                const preferences = {
+                    tech_stack: ['Python'],
+                    domains: ['Web Development'],
+                    experience: 'Beginner',
+                    remote_only: true,
+                    paid_only: false,
+                    gsoc_only: false,
+                    keywords: []
+                };
+                
+                const response = await fetch(`${API_URL}/api/gemini/suggestions`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(preferences)
+                });
+                
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>✅ Success!</h3>
+                        <p>Generated ${data.count} AI suggestions</p>
+                        <details>
+                            <summary>View Suggestions</summary>
+                            <pre>${JSON.stringify(data.suggestions.slice(0, 2), null, 2)}</pre>
+                        </details>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>⚠️ AI Not Available</h3>
+                        <p>${error.message}</p>
+                        <p>This is optional - the main app will work without it.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

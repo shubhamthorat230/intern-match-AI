@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternMatch AI - Find Your Perfect Tech Internship</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>🚀 InternMatch AI</h1>
+            <p>Discover your perfect tech internship with AI-powered matching</p>
+            <div class="subtitle">
+                ✨ Real-time data from 5+ sources • 🎯 Smart matching algorithm • 🔗 Direct application links
+            </div>
+        </div>
+
+        <!-- Notification System -->
+        <div id="notificationContainer" class="notification-container"></div>
+    </header>
+
+    <main class="container">
+        <!-- Quick Stats Dashboard -->
+        <section class="stats-dashboard" id="statsDashboard" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalJobs">0</div>
+                    <div class="stat-label">Total Opportunities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgMatch">0%</div>
+                    <div class="stat-label">Average Match</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="topMatch">0%</div>
+                    <div class="stat-label">Best Match</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="remoteCount">0</div>
+                    <div class="stat-label">Remote Positions</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern Preferences Form -->
+        <section class="modern-form-container">
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="header-content">
+                        <h2>🎯 Build Your Profile</h2>
+                        <p>Help us find internships that match your skills and interests</p>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">0% Complete</span>
+                    </div>
+                </div>
+
+                <form id="internForm" class="modern-form">
+                    <!-- Tech Stack Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <div class="section-icon">💻</div>
+                            <div class="section-info">
+                                <h3>Your Tech Stack</h3>
+                                <p>Select the technologies you're comfortable with</p>
+                            </div>
+                        </div>
+                        <div class="tech-grid" id="techStack">
+                            <div class="tech-chip" data-value="JavaScript">
+                                <span class="tech-icon">🟨</span>
+                                <span class="tech-name">JavaScript</span>
+                            </div>
+                            <div class="tech-chip" data-value="Python">
+                                <span class="tech-icon">🐍</span>
+                                <span class="tech-name">Python</span>
+                            </div>
+                            <div class="tech-chip" data-value="Java">
+                                <span class="tech-icon">☕</span>
+                                <span class="tech-name">Java</span>
+                            </div>
+                            <div class="tech-chip" data-value="React">
+                                <span class="tech-icon">⚛️</span>
+                                <span class="tech-name">React</span>
+                            </div>
+                            <div class="tech-chip" data-value="Node.js">
+                                <span class="tech-icon">🟢</span>
+                                <span class="tech-name">Node.js</span>
+                            </div>
+                            <div class="tech-chip" data-value="TypeScript">
+                                <span class="tech-icon">🔷</span>
+                                <span class="tech-name">TypeScript</span>
+                            </div>
+                            <div class="tech-chip" data-value="Go">
+                                <span class="tech-icon">🐹</span>
+                                <span class="tech-name">Go</span>
+                            </div>
+                            <div class="tech-chip" data-value="Rust">
+                                <span class="tech-icon">🦀</span>
+                                <span class="tech-name">Rust</span>
+                            </div>
+                            <div class="tech-chip" data-value="C++">
+                                <span class="tech-icon">⚡</span>
+                                <span class="tech-name">C++</span>
+                            </div>
+                            <div class="tech-chip" data-value="Swift">
+                                <span class="tech-icon">🍎</span>
+                                <span class="tech-name">Swift</span>
+                            </div>
+                            <div class="tech-chip" data-value="Kotlin">
+                                <span class="tech-icon">🤖</span>
+                                <span class="tech-name">Kotlin</span>
+                            </div>
+                            <div class="tech-chip" data-value="SQL">
+                                <span class="tech-icon">🗄️</span>
+                                <span class="tech-name">SQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Domains Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <div class="section-icon">🎨</div>
+                            <div class="section-info">
+                                <h3>Preferred Domains</h3>
+                                <p>Choose the areas you want to work in</p>
+                            </div>
+                        </div>
+                        <div class="domain-grid" id="domains">
+                            <div class="domain-card" data-value="Web Development">
+                                <div class="domain-icon">🌐</div>
+                                <div class="domain-name">Web Development</div>
+                                <div class="domain-desc">Frontend, Backend, Full-stack</div>
+                            </div>
+                            <div class="domain-card" data-value="Mobile Development">
+                                <div class="domain-icon">📱</div>
+                                <div class="domain-name">Mobile Development</div>
+                                <div class="domain-desc">iOS, Android, Cross-platform</div>
+                            </div>
+                            <div class="domain-card" data-value="Data Science">
+                                <div class="domain-icon">📊</div>
+                                <div class="domain-name">Data Science</div>
+                                <div class="domain-desc">Analytics, Visualization, Insights</div>
+                            </div>
+                            <div class="domain-card" data-value="Machine Learning">
+                                <div class="domain-icon">🤖</div>
+                                <div class="domain-name">Machine Learning</div>
+                                <div class="domain-desc">AI, Neural Networks, Deep Learning</div>
+                            </div>
+                            <div class="domain-card" data-value="DevOps">
+                                <div class="domain-icon">⚙️</div>
+                                <div class="domain-name">DevOps</div>
+                                <div class="domain-desc">CI/CD, Infrastructure, Automation</div>
+                            </div>
+                            <div class="domain-card" data-value="Cybersecurity">
+                                <div class="domain-icon">🔒</div>
+                                <div class="domain-name">Cybersecurity</div>
+                                <div class="domain-desc">Security, Penetration Testing</div>
+                            </div>
+                            <div class="domain-card" data-value="Cloud Computing">
+                                <div class="domain-icon">☁️</div>
+                                <div class="domain-name">Cloud Computing</div>
+                                <div class="domain-desc">AWS, Azure, GCP</div>
+                            </div>
+                            <div class="domain-card" data-value="Game Development">
+                                <div class="domain-icon">🎮</div>
+                                <div class="domain-name">Game Development</div>
+                                <div class="domain-desc">Unity, Unreal, Graphics</div>
+                            </div>
+                            <div class="domain-card" data-value="Blockchain">
+                                <div class="domain-icon">⛓️</div>
+                                <div class="domain-name">Blockchain</div>
+                                <div class="domain-desc">Web3, Smart Contracts, DeFi</div>
+                            </div>
+                            <div class="domain-card" data-value="AI/ML">
+                                <div class="domain-icon">🧠</div>
+                                <div class="domain-name">AI/ML</div>
+                                <div class="domain-desc">Artificial Intelligence, ML</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience & Preferences Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <div class="section-icon">📈</div>
+                            <div class="section-info">
+                                <h3>Experience & Preferences</h3>
+                                <p>Tell us about your background and preferences</p>
+                            </div>
+                        </div>
+
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="experience" class="modern-label">
+                                    <span class="label-icon">🎓</span>
+                                    Experience Level
+                                </label>
+                                <select id="experience" class="modern-select" required>
+                                    <option value="">Choose your level</option>
+                                    <option value="Beginner">🌱 Beginner (0-1 years)</option>
+                                    <option value="Intermediate">🌿 Intermediate (1-2 years)</option>
+                                    <option value="Advanced">🌳 Advanced (2+ years)</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="location" class="modern-label">
+                                    <span class="label-icon">📍</span>
+                                    Preferred Location
+                                </label>
+                                <select id="location" class="modern-select">
+                                    <option value="Remote">🌍 Remote</option>
+                                    <option value="Mumbai">🏙️ Mumbai</option>
+                                    <option value="Pune">� PPune/option>
+                                    <option value="Bangalore">� Bangalore</option>
+                                    <option value="Hyderabad">💎 Hyderabad</option>
+                                    <option value="Delhi">🏛️ Delhi</option>
+                                    <option value="Noida">� N️oida</option>
+                                    <option value="Nashik">� Nashik<s /option>
+                                    <option value="Thane">🌊 Thane</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filters Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <div class="section-icon">🔍</div>
+                            <div class="section-info">
+                                <h3>Search Filters</h3>
+                                <p>Narrow down your search results</p>
+                            </div>
+                        </div>
+
+                        <div class="filter-chips">
+                            <div class="filter-chip" data-filter="remoteOnly">
+                                <span class="filter-icon">🌍</span>
+                                <span class="filter-text">Remote Only</span>
+                            </div>
+                            <div class="filter-chip" data-filter="paidOnly">
+                                <span class="filter-icon">💰</span>
+                                <span class="filter-text">Paid Positions</span>
+                            </div>
+                            <div class="filter-chip" data-filter="gsocOnly">
+                                <span class="filter-icon">🏆</span>
+                                <span class="filter-text">GSoC Only</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="keywords" class="modern-label">
+                                <span class="label-icon">🏷️</span>
+                                Keywords (Optional)
+                            </label>
+                            <input type="text" id="keywords" class="modern-input"
+                                placeholder="e.g., startup, fintech, healthcare, open source">
+                            <div class="input-hint">Add specific keywords to find more targeted opportunities</div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="modern-submit-btn">
+                            <span class="btn-icon">🚀</span>
+                            <span class="btn-text">Find My Perfect Internships</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <div class="submit-hint">
+                            We'll search through 500+ real internships from top companies
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="results" id="results" style="display: none;">
+            <div class="results-header">
+                <h2>Your Personalized Internship Matches</h2>
+                <div class="results-controls">
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid">
+                            <span>⊞</span> Grid
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <span>☰</span> List
+                        </button>
+                    </div>
+                    <div class="sort-controls">
+                        <select id="sortBy">
+                            <option value="match">Sort by Match %</option>
+                            <option value="company">Sort by Company</option>
+                            <option value="stipend">Sort by Stipend</option>
+                            <option value="experience">Sort by Experience</option>
+                        </select>
+                    </div>
+                    <div class="filter-controls">
+                        <button class="filter-btn" id="filterBtn">
+                            <span>🔍</span> Filters
+                        </button>
+                        <button class="export-btn" id="exportBtn">
+                            <span>📥</span> Export
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Filters Panel -->
+            <div class="advanced-filters" id="advancedFilters" style="display: none;">
+                <div class="filter-section">
+                    <h4>Quick Filters</h4>
+                    <div class="quick-filters">
+                        <button class="quick-filter-btn" data-filter="remote">Remote Only</button>
+                        <button class="quick-filter-btn" data-filter="paid">Paid Only</button>
+                        <button class="quick-filter-btn" data-filter="gsoc">GSoC Only</button>
+                        <button class="quick-filter-btn" data-filter="high-match">High Match (80%+)</button>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h4>Stipend Range</h4>
+                    <div class="range-filter">
+                        <input type="range" id="stipendRange" min="0" max="5000" value="0">
+                        <span id="stipendValue">$0+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-score">
+                <span id="matchCount">0</span> internships found with <span id="avgMatch">0%</span> average match
+                <div class="saved-count">
+                    <span id="savedCount">0</span> saved positions
+                </div>
+            </div>
+
+            <div id="internshipList" class="internship-grid"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">
+                    Made with ❤️ by
+                    <a href="https://www.linkedin.com/in/mayur-bhamare-109954241/" target="_blank"
+                        rel="noopener noreferrer" class="footer-link">
+                        Mayur Bhamare
+                    </a>
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/mayur-bhamare-109954241/" target="_blank"
+                        rel="noopener noreferrer" class="social-link">
+                        <span class="social-icon">💼</span>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
